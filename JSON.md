@@ -26,3 +26,25 @@ Seuraavassa taulukossa on tiedoston käsittelyyn liittyvät tärkeimmät komenno
 |"x" | Luontitila(create): luo uuden tiedoston, antaa virheen, jos ennestään olemassa 
 
 Edellisiin moodeihin voidaan vielä yhdistää t -tekstimuoto tai b -binäärimuoto. Tekstimuoto on oletus.
+
+## Sanakirjan tallennus JSON-tiedostoksi
+
+```python
+
+# Luodaan tiedosto
+file_to_use = open('kuntoilijat.json', 'x')
+file_to_use.close() # Suljetaan tiedosto operaation jälkeen
+
+# Kirjotetaan tiedostoon JSON-objekti
+file_to_use = open('kuntoilijat.json', 'w')
+json.dump(jumppari, file_to_use) # Muutetaan sanakirja JSON-muotoon ja tallennetaan 
+file_to_use.close() # Suljetaan tiedosto
+
+# Luetaan JSON-objekti tiedostosta
+file_to_use = open('kuntoilijat.json', 'r')
+data = json.load(file_to_use)
+file_to_use.close()
+print(data)
+
+# Lisätään toinen JSON-objekti tiedoston loppuun
+```
