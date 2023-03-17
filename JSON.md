@@ -5,6 +5,7 @@ JSON on menetelmä objektien ominaisuuksien tallentamiseen avain-arvo-pareina. J
 
 # Määritellään Python-sanakirja
 jumppari = {'nimi': 'Erkki', 'Pituus': 171, 'Paino': 75.5}
+jumppari2 = {'nimi': 'Essi', 'Pituus': 165, 'Paino': 61.2}
 
 json_jumppari = json.dumps(jumppari)
 
@@ -49,4 +50,13 @@ file_to_use.close()
 print(data)
 
 # Lisätään toinen JSON-objekti tiedoston loppuun
+```
+## Tiedoston lisääminen with-rakenteen avilla
+seuraavassa esimerkissä on käytetty 'with' -rakennetta, joka huolehtii automaattisesti tiedoston sulkemisesta ja
+muistin siistimisestä kirjoitusoperaation jälkeen:
+
+```python
+# Lisätään toinen JSON-objekti tiedoston loppuun
+with open('kuntoilijat.json', 'a') as file_to_use:
+    json.dump(jumppari2, file_to_use)
 ```
