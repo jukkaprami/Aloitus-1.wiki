@@ -86,7 +86,7 @@ with open('kuntoilijat.json', 'w') as file_to_use:
     json.dump(jumppari_lista, file_to_use, indent=4)
 
 with open('kuntoilijat.json', 'r') as file_to_use:
-    read_data = json.load(file_to_use)
-    last_data = read_data.pop()
+    read_data = json.load(file_to_use) # luetaan data
+    last_data = read_data.pop() # pomitaan pinon viimeinen alkio
     print(last_data)
 ```
