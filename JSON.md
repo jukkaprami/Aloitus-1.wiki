@@ -60,3 +60,33 @@ muistin siistimisestä kirjoitusoperaation jälkeen:
 with open('kuntoilijat.json', 'a') as file_to_use:
     json.dump(jumppari2, file_to_use)
 ```
+
+## Useamman sanakirjan tallennus JSON-tiedostoksi
+sanakirjoista voi muodostaa listan. Listaa puolestaan voi käyttää pinona, josta saadaan ensimmäisenä sinne viimeksi lisätty sanakirja.
+Luodaan rakenne asia, seuraavasti:
+
+```python
+#  Luodaan tyhjä lista pino perustaksi
+jumppari_lista = []
+# Määritellään Python-sanakirja
+jumppari = {'nimi': 'Erkki', 'Pituus': 171, 'Paino': 75.5}
+jumppari2 = {'nimi': 'Essi', 'Pituus': 165, 'Paino': 61.2}
+
+# Lisätään jumpparit listaan
+jumppari_lista.append(jumppari)
+jumppari_lista.append(jumppari2)
+
+print(jumppari_lista)
+
+json_jumppari = json.dumps(jumppari)
+
+print(json_jumppari)
+
+with open('kuntoilijat.json', 'w') as file_to_use:
+    json.dump(jumppari_lista, file_to_use, indent=4)
+
+with open('kuntoilijat.json', 'r') as file_to_use:
+    read_data = json.load(file_to_use)
+    last_data = read_data.pop()
+    print(last_data)
+```
