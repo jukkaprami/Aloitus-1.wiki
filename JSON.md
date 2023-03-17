@@ -21,10 +21,10 @@ Seuraavassa taulukossa on tiedoston käsittelyyn liittyvät tärkeimmät komenno
 | ----| -----|
 |open(file, mode) | Avaa nimetyn tiedoston (file) haluttuun tilaan (mode) |
 |file.close() | Sulkee tiedoston (file) |
-|"," | Lukutila: tiedostoa voi vain lukea, mutta ei muokata |
-|"w" | Kirjoitusmoodi: tiedosto ylikirjoitetaan, vanhat tiedot häviävät |
-|"a" | Lisäystila (append): tallennus tapahtuu tiedoston loppuun, vanhat tiedot häviävät |
-|"x" | Luontitila(create): luo uuden tiedoston, antaa virheen, jos ennestään olemassa 
+|',' | Lukutila: tiedostoa voi vain lukea, mutta ei muokata |
+|'w' | Kirjoitusmoodi: tiedosto ylikirjoitetaan, vanhat tiedot häviävät |
+|'a' | Lisäystila (append): tallennus tapahtuu tiedoston loppuun, vanhat tiedot häviävät |
+|'x' | Luontitila(create): luo uuden tiedoston, antaa virheen, jos ennestään olemassa 
 
 Edellisiin moodeihin voidaan vielä yhdistää t -tekstimuoto tai b -binäärimuoto. Tekstimuoto on oletus.
 
