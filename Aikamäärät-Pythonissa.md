@@ -40,3 +40,21 @@ def datediff(d1, d2):
 ero = datediff('2023-03-17', '2023-01-20')
 print(ero)
 ```
+
+## Lasketaan kellon aikojen ero tunneissa
+
+```python
+def timediff(t1, t2):
+    t1 = datetime.datetime.strptime(t1, "%H:%M:%S")
+    t2 = datetime.datetime.strptime(t2, "%H:%M:%S")
+    seconds =  abs((t2 - t1).seconds) # only secons and microseconds are supported
+    hours = seconds / 3600
+    return hours
+
+kesto = timediff('10:00:00' , '14:30:00')
+print(kesto)
+```
+
+[Stack Overflor hints](https://stackoverflow.com/questions/8419564/difference-between-two-dates-in-python)
+
+[wc3school hints](https://www.w3schools.com/python/python_datetime.asp)
